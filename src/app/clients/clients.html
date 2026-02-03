@@ -1,0 +1,33 @@
+<div>
+    <p-button (click)="goToClients()" label="Usuarios" />
+    <p-button (click)="goToCountry()" label="Paises" />
+</div>
+
+<div class="card">
+    <p-table [value]="clients" [tableStyle]="{ 'min-width': '50rem' }">
+        <ng-template #header>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Country</th>
+                <th>Email</th>
+                <th>Payment amount</th>
+                <th>Payment cut off date</th>
+                <th>Payment date</th>
+            </tr>
+        </ng-template>
+        <ng-template #body let-client>
+            <tr>
+                <td>{{ client.id }}</td>
+                <td>{{ client.name }}</td>
+                <td>{{ client.phone }}</td>
+                <td>{{ client.country }}</td>
+                <td>{{ client.email }}</td>
+                <td>{{ client.payment_amount}}</td>
+                <td>{{ client.payment_cut_off_date}}</td>
+                <td>{{ client.payment_date}}</td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>

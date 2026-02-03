@@ -1,0 +1,57 @@
+<div>
+    <p-button (click)="goToClients()" label="Usuarios" />
+    <p-button (click)="goToCountry()" label="Paises" />
+</div>
+<div style="max-width: 600px; margin: auto">
+
+  <!-- Crear país -->
+  <div style="margin-bottom: 15px">
+    <input
+      type="text"
+      placeholder="Nombre del país"
+      [(ngModel)]="newCountryName"
+    />
+    <button (click)="createCountry()">Agregar</button>
+  </div>
+
+  <!-- Tabla -->
+  <table border="1" width="100%" cellpadding="8">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>País</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let country of countries">
+        <td>{{ country.id }}</td>
+        <td>{{ country.name }}</td>
+        <td>
+          <button (click)="openEditModal(country)">Editar</button>
+          <button (click)="deleteCountry(country.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- MODAL -->
+<div *ngIf="showModal" class="modal-backdrop">
+  <div class="modal">
+    <h3>Editar país</h3>
+
+    <input
+      type="text"
+      [(ngModel)]="modalCountryName"
+      placeholder="Nombre del país"
+    />
+
+    <div class="modal-actions">
+      <button (click)="updateCountry()">Guardar</button>
+      <button (click)="closeModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
